@@ -1,11 +1,13 @@
 // The two register counts in src/counts.ts, held to the pipeline
-// repository's registers on main (W-20). A decision is a "### D-nn"
+// repository's registers (W-20): on main, or on staging when PIPELINE_REF
+// says so, which gates.yml sets (W-21). A decision is a "### D-nn"
 // heading in docs/decisions/decision-register.md; a finding is a
 // "### F-nn" heading in docs/verification/gate_proof_findings.md. Needs
 // the network; CI has it, and a local run says so when it does not.
 import { readFileSync } from 'node:fs';
+import { PIPELINE_REF } from './pipeline-ref.mjs';
 
-const RAW = 'https://raw.githubusercontent.com/metricminellc/metricmine/main';
+const RAW = `https://raw.githubusercontent.com/metricminellc/metricmine/${PIPELINE_REF}`;
 const SOURCES = [
   ['DECISIONS', `${RAW}/docs/decisions/decision-register.md`, /^### D-\d+$/gm],
   ['FINDINGS', `${RAW}/docs/verification/gate_proof_findings.md`, /^### F-\d+$/gm],
@@ -18,6 +20,7 @@ function stated(name) {
   return Number(m[1]);
 }
 
+console.log(`compared with: metricmine ${PIPELINE_REF}`);
 let problems = 0;
 for (const [name, url, rx] of SOURCES) {
   const res = await fetch(url);

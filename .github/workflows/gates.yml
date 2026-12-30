@@ -1,13 +1,22 @@
-# The gates on every pull request and every push to main (W-20): the build,
-# the glyph gate, the copy greps, the two register counts against the
-# pipeline repository's registers, and every linked repository path against
-# its tree. Deploy (deploy.yml) runs separately on push to main.
+# The gates on every pull request and every push to main or staging (W-20,
+# W-21): the build, the glyph gate, the copy greps, the two register counts
+# against the pipeline repository's registers, every linked repository path
+# against its tree, and the release line against its tags. Deploy
+# (deploy.yml) runs separately on push to main, and only there.
+#
+# Two lanes, two check names (W-21). What goes into staging is held to the
+# pipeline repository's staging and reports as "gates (staging)". What goes
+# into main is held to its main and reports as "gates". The newest commit of
+# staging carries the check of its own push and the check of the release
+# pull request at the same time, so one shared name could let the first
+# answer for the second. The rules on GitHub require these two names: a
+# change here needs the same change there.
 name: Gates
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, staging]
   workflow_dispatch:
 
 permissions:
@@ -19,8 +28,12 @@ concurrency:
 
 jobs:
   gates:
+    name: ${{ (github.base_ref || github.ref_name) == 'staging' && 'gates (staging)' || 'gates' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # The branch of the pipeline repository this run compares with.
+      PIPELINE_REF: ${{ (github.base_ref || github.ref_name) == 'staging' && 'staging' || 'main' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -48,3 +61,6 @@ jobs:
 
       - name: Repository paths against the tree
         run: node scripts/check-repo-paths.mjs
+
+      - name: Release line against the tags
+        run: node scripts/check-release.mjs
