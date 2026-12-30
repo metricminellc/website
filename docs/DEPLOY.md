@@ -6,7 +6,7 @@ values there before changing records.
 ## Pipeline
 
 Merge to main runs `.github/workflows/deploy.yml`: withastro/action@v6
-builds on Node 24 and uploads dist/, actions/deploy-pages@v4 publishes to
+builds on Node 24 and uploads dist/, actions/deploy-pages@v5 publishes to
 GitHub Pages. The Pages source for this repo is GitHub Actions, not a
 branch, and the `github-pages` environment takes deployments from `main`
 only.
