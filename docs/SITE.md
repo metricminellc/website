@@ -90,7 +90,7 @@ Numbers on the site and where each one is held:
 | 31 models, 303 tests, PASS=334; 247,555 bronze rows | docs/demo.md |
 | 22 of 31 engine-emitted; nine human-owned silver models | README.md |
 | 13 contracts | contracts/ |
-| 42 decisions, 58 findings | docs/decisions/decision-register.md; docs/verification/gate_proof_findings.md; on the site the two are constants in `src/counts.ts`, rendered as words where a sentence needs them, and `scripts/check-counts.mjs` holds them to the two registers on main (W-20) |
+| 44 decisions, 75 findings | docs/decisions/decision-register.md; docs/verification/gate_proof_findings.md; on the site the two are constants in `src/counts.ts`, rendered as words where a sentence needs them, and `scripts/check-counts.mjs` holds them to the two registers on main (W-20) |
 | join completeness 1.0000, 0.8396, 1.0000, 0.9791, 1.0000, 0.9994 and the floors | docs/sources.md; tests/test_declared_joins.py |
 | 29.44 vs 12.42 minutes; 8.95 vs 2.41 percent; 13,492 and 152,569 flights; 97 flights; 3,471 flights; the other measured answers | tests/fixtures/serving_questions.json; tests/test_serving_questions.py |
 | 3,439 departure hours; 597 flights; the vintage effects | README.md; docs/demo.md; docs/sources.md |
