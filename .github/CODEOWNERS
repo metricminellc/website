@@ -1,6 +1,3 @@
-# Paths that wait for Justin. Everything reaches main through his approval anyway.
-# Code owners need write access. The last matching pattern wins.
-/.github/            @justinrgoff
-/scripts/            @justinrgoff
-/astro.config.mjs    @justinrgoff
-/CLAUDE.md           @justinrgoff
+# Every file waits for Justin, so GitHub asks for his review on each pull request.
+# Code owners need write access.
+* @justinrgoff
