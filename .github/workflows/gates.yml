@@ -2,7 +2,8 @@
 # W-21): the build, the glyph gate, the copy greps, the two register counts
 # against the pipeline repository's registers, every linked repository path
 # against its tree, and the release line against its tags. Deploy
-# (deploy.yml) runs separately on push to main, and only there.
+# (deploy.yml) is separate: it runs on push to main, or when a person
+# starts it by hand, and the site is published from main only.
 #
 # Two lanes, two check names (W-21). What goes into staging is held to the
 # pipeline repository's staging and reports as "gates (staging)". What goes
