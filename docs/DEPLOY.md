@@ -15,7 +15,8 @@ only.
 
 1. A change is a pull request into `staging`. Its check is
    `gates (staging)`, which compares the site with the pipeline
-   repository's `staging`. It is approved and squashed.
+   repository's `staging`. It is approved and merged with a merge commit,
+   never a squash (W-22).
 2. `staging` is not published, because GitHub Pages serves one site per
    repository. To look at it, build it on your own machine:
 
